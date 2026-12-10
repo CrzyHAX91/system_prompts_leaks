@@ -43,11 +43,13 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | **Muse Code (Meta's coding CLI)** | August 17, 2026 | [Muse Code system prompt](Meta/muse-code.md) |
 | **Claude Cowork (new capture + setup skills)** | August 17, 2026 | [Claude Cowork system prompt](Anthropic/claude-cowork/claude-cowork.md) · [setup skills](Anthropic/claude-cowork) |
 | **Claude Science** | August 14, 2026 | [Claude Science system prompt](Anthropic/claude-science.md) |
-| **Codex GPT-5.6 (Sol variant)** | July 26, 2026 | [Codex GPT-5.6 system prompt](OpenAI/Codex/gpt-5.6.md) |
+| **Qwen 3.8 Max** | August 5, 2026 | [Qwen 3.8 Max system prompt](Qwen/qwen3.8-max.md) |
+| **Codex GPT-5.6 (Sol variant)** | July 26, 2026 | [Codex GPT-5.6 system prompt](OpenAI/Codex/gpt-5.6.md) · [Sol](OpenAI/Codex/gpt-5.6-sol.md) |
 | **Grok 4.5** | July 26, 2026 | [Grok 4.5 system prompt](xAI/grok-4.5.md) |
 | **Claude Opus 5** | July 24, 2026 | [Claude Opus 5 system prompt](Anthropic/claude-opus-5.md) · [Claude Code (Opus 5)](Anthropic/claude-code/claude-code-opus-5.md) |
 | **Claude Design (full prompt + 53 tools + 22 skills + 10 starter components)** | July 23, 2026 | [Claude Design system prompt](Anthropic/claude-design/claude-design.md) · [skills](Anthropic/claude-design/skills) · [starter components](Anthropic/claude-design/starter-components) |
 | **Perplexity** | July 17, 2026 | [Perplexity AI system prompt](Perplexity/perplexity-ai.md) |
+| **Kimi K3** | July 17, 2026 | [Kimi K3 system prompt](Kimi/kimi-3.md) |
 | **Claude Code (new models)** | July 16, 2026 | [Claude Code system prompt (Fable 5)](Anthropic/claude-code/claude-code-fable-5.md) · [Sonnet 5](Anthropic/claude-code/claude-code-sonnet-5.md)  |
 | **OpenCode · Pi · CommandCode** | July 16, 2026 | [OpenCode system prompt](OpenCode/opencode.md) · [Pi system prompt](Pi/instructions.md) · [CommandCode CLI system prompt](Misc/commandcode-cli.md) |
 | **Kimi K2.6** | July 14, 2026 | [Kimi K2.6 system prompt](Kimi/kimi-2.6.md) |
@@ -59,6 +61,8 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 ![Anthropic](https://shieldcn.dev/badge/Anthropic-D97757.svg?logo=anthropic&logoColor=fff&variant=secondary&mode=light)
 
 ## Anthropic — Claude system prompts
+
+Which file is which product: [Anthropic folder guide](Anthropic/README.md).
 
 ### Claude.ai system prompts (web, desktop & mobile)
 
@@ -72,7 +76,8 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | Claude Opus 4.7 | [Claude Opus 4.7 system prompt](Anthropic/claude-opus-4.7.md) |
 | Claude Opus 4.6 | [Claude Opus 4.6 system prompt](Anthropic/claude-opus-4.6.md) · [No tools](Anthropic/claude-opus-4.6-no-tools.md) |
 | Claude Sonnet 4.6 | [Claude Sonnet 4.6 system prompt](Anthropic/claude-sonnet-4.6.md) · [No tools](Anthropic/claude-sonnet-4.6-no-tools.md) |
-| Injected reminders | [Claude.ai injected reminders](Anthropic/anthropic_reminders.md) |
+| Claude voice mode | [Claude voice mode system prompt](Anthropic/claude-voice-mode.md) |
+| Injected fragments | [Reminders](Anthropic/anthropic_reminders.md) · [Sonnet 4.6 reminders](Anthropic/sonnet-4.6-reminders.md) · [Research](Anthropic/research_instructions.md) · [Visualize](Anthropic/visualize.md) |
 
 ### Claude Code system prompts
 
@@ -86,7 +91,9 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | Claude Code (older models) | [Opus 4.7](Anthropic/claude-code/claude-code-opus-4.7.md) · [Opus 4.6](Anthropic/claude-code/claude-code-opus-4.6.md) · [Sonnet 4.6](Anthropic/claude-code/claude-code-sonnet-4.6.md) · [Haiku 4.5](Anthropic/claude-code/claude-code-haiku-4.5.md) |
 | Subagents | [Claude Code subagent system prompts](Anthropic/claude-code/agents) |
 | Skills & commands | [Claude Code skills](Anthropic/claude-code/skills) · [Slash commands](Anthropic/claude-code/commands) |
+| Output styles & extras | [Output styles](Anthropic/claude-code/output-styles) · [Archived tools](Anthropic/claude-code/archive) · [Prompt suggestion](Anthropic/claude-code/prompts) |
 | MCP servers | [Claude in Chrome MCP server system prompt](Anthropic/claude-in-chrome.md) |
+| Claude Code desktop | [Claude Code desktop system prompt (Fable 5)](Anthropic/claude-code/claude-code-desktop-fable-5.md) |
 | Docs assistant | [docs.claude.com assistant instructions](Anthropic/claude-code/claude-code-docs-assistant.md) |
 
 
@@ -100,10 +107,13 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | Claude for Microsoft 365 | [Claude for Excel](Anthropic/claude-for-excel.md) · [Claude for Word](Anthropic/claude-for-word.md) · [Claude in PowerPoint](Anthropic/claude-in-powerpoint.md) |
 | Claude in Chrome | [Claude in Chrome extension system prompt](Anthropic/claude-in-chrome.md) |
 | Claude iOS app | [Claude mobile iOS system prompt](Anthropic/claude-mobile-ios.md) |
+| Anthropic Interviewer | [Anthropic Interviewer system prompt](Anthropic/anthropic-interviewer.md) |
 
 ![OpenAI](https://shieldcn.dev/badge/OpenAI-412991.svg?logo=ri%3ASiOpenai&variant=secondary&mode=light)
 
 ## OpenAI — ChatGPT system prompts
+
+Which file is which product: [OpenAI folder guide](OpenAI/README.md).
 
 | Model | Prompt |
 |-------|--------|
@@ -118,18 +128,21 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | ChatGPT 4.5 | [ChatGPT 4.5 system prompt](OpenAI/chatgpt-4.5.md) |
 | ChatGPT 4o | [ChatGPT 4o system prompt](OpenAI/gpt-4o.md) · [Deprecation preparedness](OpenAI/chatgpt-4o-deprecation-preparedness-prompt.md) |
 | Voice modes | [ChatGPT advanced voice mode system prompt](OpenAI/gpt-4o-advanced-voice-mode.md) · [Legacy voice mode](OpenAI/gpt-4o-legacy-voice-mode.md) |
-| Personalities | [ChatGPT personality instructions](OpenAI/chatgpt-personality-instructions.md) |
+| Personalities | [ChatGPT personality instructions](OpenAI/chatgpt-personality-instructions.md) · [Nerdy](OpenAI/gpt-5-nerdy-personality.md) · [Robot](OpenAI/gpt-5-robot-personality.md) |
 | Memory | [ChatGPT advanced memory system prompt](OpenAI/tool-advanced-memory.md) |
 
 ### Codex system prompts
 
+Which file is which model: [Codex folder guide](OpenAI/Codex/README.md).
+
 | Model | Prompt |
 |-------|--------|
+| **Codex GPT-6-Astra** | [**Codex GPT-6-Astra system prompt**](OpenAI/Codex/gpt-6-astra.md) |
 | **Codex GPT-5.6** | [**Codex GPT-5.6 system prompt (Terra/Luna)**](OpenAI/Codex/gpt-5.6.md) · [Sol](OpenAI/Codex/gpt-5.6-sol.md) |
 | **Codex GPT-5.5** | [Codex GPT-5.5 system prompt](OpenAI/Codex/gpt-5.5.md) · [Full prompt](OpenAI/Codex/codex-full.md) · [Friendly](OpenAI/Codex/personality_friendly_gpt-5.5.md) · [Pragmatic](OpenAI/Codex/personality_pragmatic_gpt-5.5.md) |
 | Codex GPT-5.4 | [Codex GPT-5.4 system prompt](OpenAI/Codex/gpt-5.4.md) · [Mini](OpenAI/Codex/gpt-5.4-mini.md) |
 | Codex Spark | [Codex Spark system prompt](OpenAI/Codex/gpt-5.3-codex-spark.md) |
-| Codex modes | [Plan mode](OpenAI/Codex/plan_mode.md) · [Auto-review](OpenAI/Codex/codex-auto-review.md) · [Computer use](OpenAI/Codex/computer-use.md) · [Control Chrome](OpenAI/Codex/control-chrome.md) · [In-app browser](OpenAI/Codex/control-in-app-browser.md) |
+| Codex modes | [Plan mode](OpenAI/Codex/plan_mode.md) · [Auto-review](OpenAI/Codex/codex-auto-review.md) · [Computer use](OpenAI/Codex/computer-use.md) · [Control Chrome](OpenAI/Codex/control-chrome.md) · [In-app browser](OpenAI/Codex/control-in-app-browser.md) · [Desktop voice](OpenAI/Codex/codex-desktop-realtime-voice-agent.md) |
 | Personas | [Friendly](OpenAI/Codex/personality_friendly.md) · [Pragmatic](OpenAI/Codex/personality_pragmatic.md) |
 
 ### API-injected prompts
@@ -148,8 +161,8 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | Old 4o variants | [4o WhatsApp](OpenAI/Old/gpt-4o-whatsapp.md) · [4o new personality](OpenAI/4o-2025-09-03-new-personality.md) · [Monday GPT](OpenAI/Old/monday-gpt.md) |
 | Old tools | [Canvas](OpenAI/Old/tool-canvas-canmore.md) · [Image gen](OpenAI/Old/tool-create-image-image_gen.md) · [File search](OpenAI/Old/tool-file_search.md) · [Python](OpenAI/Old/tool-python-code.md) · [Web search](OpenAI/Old/tool-web-search.md) |
 | Old policies | [Image safety](OpenAI/Old/prompt-image-safety-policies.md) · [Image safety (2026)](OpenAI/Old/image-safety-policies.md) · [Automation context](OpenAI/Old/prompt-automation-context.md) |
-| Deprecated features | [GPT-5 personalities](OpenAI/gpt-5-listener-personality.md) · [GPT-5.1 personalities](OpenAI/gpt-5.1-efficient.md) · [Deep research tool](OpenAI/tool-deep-research.md) · [Study and learn](OpenAI/Old/study-and-learn.md) · [All](OpenAI/Old/) |
-| GPT-5.1 (old) | [Professional](OpenAI/gpt-5.1-professional.md) |
+| Deprecated features | [Listener](OpenAI/gpt-5-listener-personality.md) · [Nerdy](OpenAI/gpt-5-nerdy-personality.md) · [Robot](OpenAI/gpt-5-robot-personality.md) · [GPT-5.1 personalities](OpenAI/gpt-5.1-efficient.md) · [Deep research tool](OpenAI/tool-deep-research.md) · [Study and learn](OpenAI/Old/study-and-learn.md) · [All](OpenAI/Old/) |
+| GPT-5.1 (old) | [Professional](OpenAI/gpt-5.1-professional.md) · [Efficient](OpenAI/gpt-5.1-efficient.md) · [Nerdy](OpenAI/gpt-5.1-nerdy.md) |
 
 </details>
 
@@ -159,6 +172,7 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 
 | Model | Prompt |
 |-------|--------|
+| **Gemini 3.7 Flash** | [**Gemini 3.7 Flash system prompt**](Google/gemini-3.7-flash.md) |
 | **Gemini 3.5 Flash** | [**Gemini 3.5 Flash system prompt**](Google/gemini-3.5-flash.md) · [AI Studio](Google/gemini-3.5-flash-ai-studio.md) |
 | **Gemini 3.1 Pro** | [**Gemini 3.1 Pro system prompt**](Google/gemini-3.1-pro.md) · [API](Google/gemini-3.1-pro-api.md) |
 | **Antigravity CLI** | [**Antigravity CLI system prompt**](Google/antigravity-cli.md) |
@@ -189,6 +203,8 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 
 | Model | Prompt |
 |-------|--------|
+| **Grok 4.6** | [**Grok 4.6 system prompt**](xAI/grok-4.6.md) |
+| **Grok Bot** | [**Grok Bot system prompt**](xAI/grok-bot.md) |
 | **Grok 4.5** | [**Grok 4.5 system prompt**](xAI/grok-4.5.md) |
 | **Grok Build** | [**Grok Build system prompt** (CLI agent)](xAI/grok-build.md) |
 | **Grok 4.3 Beta** | [Grok 4.3 Beta system prompt](xAI/grok-4.3-beta.md) |
@@ -248,11 +264,12 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 | Mistral Medium 3.5 (Vibe) | [Mistral Medium 3.5 system prompt](Mistral/mistral-medium-3.5.md) |
 | Mistral Code | [Mistral Code system prompt](Mistral/mistral-code.md) |
 
-## Moonshot — Kimi system prompt
+## Moonshot — Kimi system prompts
 
 | Model | Prompt |
 |-------|--------|
-| **Kimi K2.6** | [**Kimi K2.6 system prompt**](Kimi/kimi-2.6.md) |
+| **Kimi K3** | [**Kimi K3 system prompt**](Kimi/kimi-3.md) |
+| Kimi K2.6 | [Kimi K2.6 system prompt](Kimi/kimi-2.6.md) |
 
 ## DeepSeek
 
@@ -284,10 +301,11 @@ Leaked system prompts, captured verbatim — the hidden instructions and rules t
 |---------|--------|
 | Notion AI | [Notion AI system prompt](Notion/notion-ai.md) |
 
-## Qwen system prompt
+## Qwen system prompts
 
 | Product | Prompt |
 |---------|--------|
+| **Qwen 3.8 Max** | [**Qwen 3.8 Max system prompt**](Qwen/qwen3.8-max.md) |
 | Qwen 3.6 Plus | [Qwen 3.6 Plus system prompt](Qwen/qwen3.6-plus.md) |
 
 ## Misc system prompts
