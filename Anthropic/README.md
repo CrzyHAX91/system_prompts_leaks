@@ -4,13 +4,16 @@
 
 | File pattern | Product |
 |---|---|
-| `claude-fable-5.md`, `claude-opus-4.8.md`, `claude-sonnet-5.md`, … | **claude.ai** app system prompt for that model |
+| `claude-fable-5.1.md`, `claude-opus-5.md`, `claude-sonnet-5.md`, … | **claude.ai** app system prompt for that model |
 | `claude-*-no-tools.md` | claude.ai with tools disabled |
-| `claude-code/` | Claude Code (the CLI/agent harness) |
-| `claude-design.md` | Claude Design |
+| `claude-voice-mode.md` | Claude voice mode |
+| `claude-code/` | Claude Code (the CLI/agent harness), including the desktop capture |
+| `claude-design/` | Claude Design |
 | `claude-cowork/` | Claude Cowork |
+| `claude-science.md` | Claude Science |
 | `claude-for-excel.md`, `claude-for-word.md`, `claude-in-powerpoint.md` | Claude in Microsoft 365 |
 | `claude-in-chrome.md` | Claude in Chrome extension |
 | `claude-mobile-ios.md` | claude.ai iOS app |
+| `anthropic-interviewer.md` | Anthropic Interviewer |
 | `anthropic_reminders.md`, `sonnet-4.6-reminders.md`, `research_instructions.md`, `visualize.md` | claude.ai injected fragments (reminders, research, artifacts) |
 | `official/` | Prompts Anthropic publishes themselves (release-notes versions — shorter than the real served prompts above) |
