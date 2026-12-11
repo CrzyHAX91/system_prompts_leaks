@@ -9,7 +9,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from tools.corpus_audit import audit, main
+from tools.corpus_audit import audit, main, render_text
 
 SECRET_MARKER = "FAKESECRETFORTESTONLY"
 PRIVATE_KEY = (
@@ -95,6 +95,16 @@ class CorpusAuditTests(unittest.TestCase):
         self.assertEqual(len(relaxed["duplicates"]), 1)
         self.assertEqual(relaxed_code, 0)
         self.assertEqual(strict_code, 1)
+        relaxed_text = render_text(relaxed)
+        strict_text = render_text(strict)
+        self.assertIn("Duplicate groups: 1 (warning)", relaxed_text)
+        self.assertIn("Warnings: 2", relaxed_text)
+        self.assertIn("warning duplicate_body Vendor/a.md", relaxed_text)
+        self.assertIn("warning duplicate_body Vendor/b.md", relaxed_text)
+        self.assertIn("use --strict to fail on them.", relaxed_text)
+        self.assertIn("Duplicate groups: 1 (error)", strict_text)
+        self.assertIn("error duplicate_body Vendor/a.md", strict_text)
+        self.assertIn("Audit failed.", strict_text)
 
     def test_missing_repo_exits_2(self) -> None:
         with TemporaryDirectory() as tmp:

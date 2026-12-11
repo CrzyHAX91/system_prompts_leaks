@@ -178,7 +178,13 @@ def render_text(report: dict) -> str:
     else:
         lines.append("  (none)")
 
-    lines.append(f"Duplicate groups: {len(report['duplicates'])}")
+    duplicate_findings = [
+        item for item in report["findings"] if item["rule"] == "duplicate_body"
+    ]
+    duplicate_label = f"Duplicate groups: {len(report['duplicates'])}"
+    if duplicate_findings:
+        duplicate_label += f" ({duplicate_findings[0]['severity']})"
+    lines.append(duplicate_label)
     for group in report["duplicates"]:
         short = group["sha256"][:12]
         joined = ", ".join(group["paths"])
@@ -188,14 +194,16 @@ def render_text(report: dict) -> str:
     warnings = [item for item in report["findings"] if item["severity"] == "warning"]
     lines.append(f"Errors: {len(errors)}  Warnings: {len(warnings)}")
     for item in report["findings"]:
-        if item["rule"] == "duplicate_body":
-            continue
         location = f":{item['line']}" if item["line"] else ""
         lines.append(
             f"  {item['severity']} {item['rule']} {item['path']}{location} {item['detail']}"
         )
     if errors:
         lines.append("Audit failed.")
+    elif duplicate_findings:
+        lines.append(
+            "Audit passed. Duplicate bodies are warnings; use --strict to fail on them."
+        )
     else:
         lines.append("Audit passed.")
     return "\n".join(lines)
