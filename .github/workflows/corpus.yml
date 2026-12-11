@@ -1,0 +1,15 @@
+name: corpus
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run corpus unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Audit the prompt corpus
+        run: python3 tools/corpus_audit.py --repo .

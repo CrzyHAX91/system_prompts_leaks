@@ -30,7 +30,13 @@ Thanks for helping grow this collection! Here's how to contribute.
    python3 scripts/check_links.py
    ```
 
-8. Commit, push to your fork, and open a PR back to this repo.
+8. Run the corpus audit. It must exit 0. It reports credential-shaped strings and empty files without printing prompt text. See [GOVERNANCE.md](../GOVERNANCE.md).
+
+   ```bash
+   python3 tools/corpus_audit.py --repo .
+   ```
+
+9. Commit, push to your fork, and open a PR back to this repo.
 
 ## Requesting a prompt
 
