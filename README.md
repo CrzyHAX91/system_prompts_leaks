@@ -23,6 +23,8 @@
 # System Prompts Leaks
 Leaked system prompts, captured verbatim — the hidden instructions and rules that ChatGPT, Claude, Gemini, Grok and every other AI chatbot receives before your first message.
 
+Security governance for this archive: [GOVERNANCE.md](GOVERNANCE.md).
+
 
 
 ![Last Commit](https://img.shields.io/github/last-commit/asgeirtj/system_prompts_leaks?style=flat)
