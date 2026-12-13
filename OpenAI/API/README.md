@@ -25,13 +25,15 @@ API:
 | o4-mini         | Medium           | 64                                                      |
 | o4-mini         | High             | 512                                                     |
 
+Where the Juice value is the same, the captured message is the same file: `o3-medium-api.md` and `o4-mini-medium-api.md` (Juice 64), and `o3-high-api.md` and `o4-mini-high.md` (Juice 512). Low effort differs: o3 is 32 and o4-mini is 16.
+
 In the app:
 
 | Model | Juice (CoT steps allowed before starting final response) |
 |:--|:--|
 | deep_research/o3 | 1024 |
 | o3 | 128 |
-| o4-mini | 64
+| o4-mini | 64 |
 | o4-mini-high | Unknown |
 
 Yap is ALWAYS 8192.
