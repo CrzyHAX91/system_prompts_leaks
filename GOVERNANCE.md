@@ -9,8 +9,9 @@ The audit exits with status 1 when any of these are true:
 - A markdown file under a vendor directory contains a private-key block, an AWS access key id (`AKIA…`), a GitHub token (`ghp_…` or `github_pat_…`), a Slack token (`xox…`), or a Google API key (`AIza…`).
 - A prompt file (any vendor markdown file other than `README.md`) is empty.
 - A vendor markdown file is not valid UTF-8.
+- Two or more vendor markdown files have the same bytes and that set of paths is not one of the known identical captures in `tools/corpus_audit.py`.
 
-Identical file bodies are reported as warnings. Pass `--strict` to fail the audit on duplicates.
+Known identical captures stay in the archive because the filename is the record of which product or publication date the text came from. The audit lists them and does not fail. Pass `--strict` to fail on those listed captures too. If a listed set stops matching, or one of its files disappears while another remains, the audit fails.
 
 The tool skips `.git`, `.github`, `assets`, `scripts`, `tools`, and `tests`. The root `README.md` is the catalog and is not counted as a prompt.
 

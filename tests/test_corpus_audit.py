@@ -78,33 +78,81 @@ class CorpusAuditTests(unittest.TestCase):
         self.assertEqual(report["findings"][0]["rule"], "empty_prompt")
         self.assertEqual(report["findings"][0]["severity"], "error")
 
-    def test_duplicates_warn_unless_strict(self) -> None:
+    def test_unexpected_duplicate_is_an_error(self) -> None:
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             write(root, "Vendor/a.md", "same body\n")
             write(root, "Vendor/b.md", "same body\n")
-            relaxed = audit(root)
-            strict = audit(root, strict=True)
-            relaxed_code = run_main(["--repo", tmp])
-            strict_code = run_main(["--repo", tmp, "--strict"])
+            report = audit(root)
+            code = run_main(["--repo", tmp])
 
-        relaxed_rules = {item["severity"] for item in relaxed["findings"]}
-        strict_rules = {item["severity"] for item in strict["findings"]}
-        self.assertEqual(relaxed_rules, {"warning"})
-        self.assertEqual(strict_rules, {"error"})
-        self.assertEqual(len(relaxed["duplicates"]), 1)
-        self.assertEqual(relaxed_code, 0)
-        self.assertEqual(strict_code, 1)
-        relaxed_text = render_text(relaxed)
-        strict_text = render_text(strict)
-        self.assertIn("Duplicate groups: 1 (warning)", relaxed_text)
-        self.assertIn("Warnings: 2", relaxed_text)
-        self.assertIn("warning duplicate_body Vendor/a.md", relaxed_text)
-        self.assertIn("warning duplicate_body Vendor/b.md", relaxed_text)
-        self.assertIn("use --strict to fail on them.", relaxed_text)
-        self.assertIn("Duplicate groups: 1 (error)", strict_text)
-        self.assertIn("error duplicate_body Vendor/a.md", strict_text)
-        self.assertIn("Audit failed.", strict_text)
+        self.assertEqual(code, 1)
+        self.assertEqual({item["severity"] for item in report["findings"]}, {"error"})
+        self.assertEqual({item["rule"] for item in report["findings"]}, {"duplicate_body"})
+        self.assertEqual(report["known_duplicates"], [])
+        text = render_text(report)
+        self.assertIn("Unexpected duplicate groups: 1", text)
+        self.assertIn("error duplicate_body Vendor/a.md", text)
+        self.assertIn("Audit failed.", text)
+
+    def test_known_duplicate_passes_until_strict(self) -> None:
+        known = (
+            {
+                "paths": ("Vendor/a.md", "Vendor/b.md"),
+                "reason": "shared template",
+            },
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "Vendor/a.md", "same body\n")
+            write(root, "Vendor/b.md", "same body\n")
+            relaxed = audit(root, known_groups=known)
+            strict = audit(root, strict=True, known_groups=known)
+
+        self.assertEqual(relaxed["findings"], [])
+        self.assertEqual(len(relaxed["known_duplicates"]), 1)
+        self.assertEqual(relaxed["known_duplicates"][0]["reason"], "shared template")
+        self.assertEqual(
+            {item["rule"] for item in strict["findings"]},
+            {"duplicate_body"},
+        )
+        text = render_text(relaxed)
+        self.assertIn("Known identical captures: 1", text)
+        self.assertIn("shared template", text)
+        self.assertIn("an unlisted duplicate body fails the audit.", text)
+        self.assertIn("Audit failed.", render_text(strict))
+
+    def test_known_duplicate_must_stay_identical(self) -> None:
+        known = (
+            {
+                "paths": ("Vendor/a.md", "Vendor/b.md"),
+                "reason": "shared template",
+            },
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "Vendor/a.md", "one body\n")
+            write(root, "Vendor/b.md", "other body\n")
+            diverged = audit(root, known_groups=known)
+            write(root, "Vendor/b.md", "")
+            # remove the sibling entirely
+            (root / "Vendor/b.md").unlink()
+            missing = audit(root, known_groups=known)
+
+        self.assertEqual(diverged["findings"][0]["rule"], "known_duplicate_diverged")
+        self.assertEqual(missing["findings"][0]["rule"], "known_duplicate_missing")
+
+    def test_this_repository_lists_its_identical_captures(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        report = audit(root)
+        errors = [item for item in report["findings"] if item["severity"] == "error"]
+        self.assertEqual(errors, [])
+        listed = {tuple(group["paths"]) for group in report["known_duplicates"]}
+        self.assertIn(
+            ("OpenAI/Codex/codex-auto-review.md", "OpenAI/Codex/gpt-5.4.md"),
+            listed,
+        )
+        self.assertEqual(len(listed), 5)
 
     def test_missing_repo_exits_2(self) -> None:
         with TemporaryDirectory() as tmp:

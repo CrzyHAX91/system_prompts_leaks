@@ -22,6 +22,13 @@ Archives from https://platform.claude.com/docs/en/release-notes/system-prompts â
 | Claude Opus 3 | March 4, 2024 | [July 12, 2024](2024-07-12-claude-opus-3.md) |
 | Claude Haiku 3 | March 4, 2024 | [July 12, 2024](2024-07-12-claude-haiku-3.md) |
 
+## Unchanged republishes
+
+These dated files are the same text. Both dates stay, because Anthropic labeled the entry twice:
+
+- Claude Opus 4 on July 31, 2025 and August 5, 2025. The May 22, 2025 text is shorter and different.
+- Claude Sonnet 4 on July 31, 2025 and August 5, 2025. The May 22, 2025 text is shorter and different.
+
 ## No official prompt published yet
 
 | Model | Model release date | Status |

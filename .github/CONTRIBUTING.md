@@ -30,7 +30,7 @@ Thanks for helping grow this collection! Here's how to contribute.
    python3 scripts/check_links.py
    ```
 
-8. Run the corpus audit. It must exit 0. It reports credential-shaped strings and empty files without printing prompt text. See [GOVERNANCE.md](../GOVERNANCE.md).
+8. Run the corpus audit. It must exit 0. It reports credential-shaped strings, empty files, and an unexpected duplicate body without printing prompt text. A duplicate that is already listed as a known identical capture does not fail the audit. See [GOVERNANCE.md](../GOVERNANCE.md).
 
    ```bash
    python3 tools/corpus_audit.py --repo .

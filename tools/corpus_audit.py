@@ -29,6 +29,56 @@ SKIP_DIR_NAMES = {
     "tools",
 }
 
+# Captures that are the same bytes on purpose. An identical pair that is not
+# listed here fails the audit. Paths are repository-relative and sorted.
+KNOWN_DUPLICATE_GROUPS: tuple[dict, ...] = (
+    {
+        "paths": (
+            "Anthropic/official/2025-07-31-claude-opus-4.md",
+            "Anthropic/official/2025-08-05-claude-opus-4.md",
+        ),
+        "reason": (
+            "Anthropic republished the July 31, 2025 Opus 4 prompt unchanged "
+            "on August 5, 2025. The May 22, 2025 text is different."
+        ),
+    },
+    {
+        "paths": (
+            "Anthropic/official/2025-07-31-claude-sonnet-4.md",
+            "Anthropic/official/2025-08-05-claude-sonnet-4.md",
+        ),
+        "reason": (
+            "Anthropic republished the July 31, 2025 Sonnet 4 prompt unchanged "
+            "on August 5, 2025. The May 22, 2025 text is different."
+        ),
+    },
+    {
+        "paths": (
+            "OpenAI/API/o3-high-api.md",
+            "OpenAI/API/o4-mini-high.md",
+        ),
+        "reason": "Both captures set Juice to 512, so the injected API message is the same text.",
+    },
+    {
+        "paths": (
+            "OpenAI/API/o3-medium-api.md",
+            "OpenAI/API/o4-mini-medium-api.md",
+        ),
+        "reason": "Both captures set Juice to 64, so the injected API message is the same text.",
+    },
+    {
+        "paths": (
+            "OpenAI/Codex/codex-auto-review.md",
+            "OpenAI/Codex/gpt-5.4.md",
+        ),
+        "reason": (
+            "Same instructions_template. The 2026-04-26 model cards differed: "
+            "auto-review was hidden, priority 29, and described as the automatic "
+            "approval review model."
+        ),
+    },
+)
+
 # High-confidence credential shapes. A match is recorded as a path and rule id.
 SECRET_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
@@ -77,11 +127,23 @@ def scan_secrets(rel: str, text: str) -> list[dict]:
     return findings
 
 
-def audit(root: Path, *, strict: bool = False) -> dict:
-    """Build a corpus report. `root` must be a directory."""
+def audit(
+    root: Path,
+    *,
+    strict: bool = False,
+    known_groups: tuple[dict, ...] | None = None,
+) -> dict:
+    """Build a corpus report. `root` must be a directory.
+
+    Identical bodies fail the audit unless their path set is one of
+    `known_groups`. With `strict`, a known identical set fails too.
+    """
+    if known_groups is None:
+        known_groups = KNOWN_DUPLICATE_GROUPS
     files = []
     findings = []
     by_hash: dict[str, list[str]] = defaultdict(list)
+    digest_by_path: dict[str, str] = {}
 
     for path in iter_markdown(root):
         rel = path.relative_to(root).as_posix()
@@ -101,6 +163,7 @@ def audit(root: Path, *, strict: bool = False) -> dict:
             continue
 
         digest = hashlib.sha256(raw).hexdigest()
+        digest_by_path[rel] = digest
         kind = classify(path)
         record = {
             "path": rel,
@@ -124,20 +187,64 @@ def audit(root: Path, *, strict: bool = False) -> dict:
             )
         findings.extend(scan_secrets(rel, text))
 
+    known_sets = {frozenset(group["paths"]): group for group in known_groups}
+    known_duplicates = []
+    for path_set, group in sorted(known_sets.items(), key=lambda item: sorted(item[0])):
+        paths = tuple(sorted(path_set))
+        present = [rel for rel in paths if rel in digest_by_path]
+        if not present:
+            continue
+        missing = [rel for rel in paths if rel not in digest_by_path]
+        if missing:
+            findings.append(
+                {
+                    "severity": "error",
+                    "rule": "known_duplicate_missing",
+                    "path": paths[0],
+                    "line": None,
+                    "detail": "listed identical capture is missing: " + ", ".join(missing),
+                }
+            )
+            continue
+        digests = {digest_by_path[rel] for rel in paths}
+        if len(digests) != 1:
+            findings.append(
+                {
+                    "severity": "error",
+                    "rule": "known_duplicate_diverged",
+                    "path": paths[0],
+                    "line": None,
+                    "detail": "listed identical capture no longer matches: " + ", ".join(paths),
+                }
+            )
+            continue
+        known_duplicates.append(
+            {
+                "sha256": next(iter(digests)),
+                "paths": list(paths),
+                "reason": group["reason"],
+            }
+        )
+
     duplicates = []
-    duplicate_severity = "error" if strict else "warning"
     for digest, paths in sorted(by_hash.items()):
         if len(paths) < 2:
             continue
+        path_set = frozenset(paths)
         duplicates.append({"sha256": digest, "paths": paths})
+        if path_set in known_sets and not strict:
+            continue
+        detail = f"same sha256 as {len(paths) - 1} other file(s)"
+        if path_set in known_sets:
+            detail += " (--strict)"
         for rel in paths:
             findings.append(
                 {
-                    "severity": duplicate_severity,
+                    "severity": "error",
                     "rule": "duplicate_body",
                     "path": rel,
                     "line": None,
-                    "detail": f"same sha256 as {len(paths) - 1} other file(s)",
+                    "detail": detail,
                 }
             )
 
@@ -157,6 +264,7 @@ def audit(root: Path, *, strict: bool = False) -> dict:
             {"name": name, "prompts": vendors[name]} for name in sorted(vendors)
         ],
         "duplicates": duplicates,
+        "known_duplicates": known_duplicates,
         "findings": findings,
         "files": files,
     }
@@ -178,14 +286,21 @@ def render_text(report: dict) -> str:
     else:
         lines.append("  (none)")
 
-    duplicate_findings = [
-        item for item in report["findings"] if item["rule"] == "duplicate_body"
+    lines.append(f"Known identical captures: {len(report['known_duplicates'])}")
+    for group in report["known_duplicates"]:
+        short = group["sha256"][:12]
+        joined = ", ".join(group["paths"])
+        lines.append(f"  {short}  {joined}")
+        lines.append(f"    {group['reason']}")
+
+    unexpected = [
+        group
+        for group in report["duplicates"]
+        if frozenset(group["paths"])
+        not in {frozenset(item["paths"]) for item in report["known_duplicates"]}
     ]
-    duplicate_label = f"Duplicate groups: {len(report['duplicates'])}"
-    if duplicate_findings:
-        duplicate_label += f" ({duplicate_findings[0]['severity']})"
-    lines.append(duplicate_label)
-    for group in report["duplicates"]:
+    lines.append(f"Unexpected duplicate groups: {len(unexpected)}")
+    for group in unexpected:
         short = group["sha256"][:12]
         joined = ", ".join(group["paths"])
         lines.append(f"  {short}  {joined}")
@@ -200,9 +315,10 @@ def render_text(report: dict) -> str:
         )
     if errors:
         lines.append("Audit failed.")
-    elif duplicate_findings:
+    elif report["known_duplicates"]:
         lines.append(
-            "Audit passed. Duplicate bodies are warnings; use --strict to fail on them."
+            "Audit passed. Known identical captures are listed above; "
+            "an unlisted duplicate body fails the audit."
         )
     else:
         lines.append("Audit passed.")
@@ -216,7 +332,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="treat duplicate prompt bodies as errors",
+        help="also fail when a listed identical capture is still identical",
     )
     args = parser.parse_args(argv)
     root = args.repo.expanduser().resolve()
